@@ -65,23 +65,19 @@ ref: {{ printf "%s.%s.%s" $parent_collection $parent.id $id }}
   {{- end -}}
 
 
+
+
   {{- range $volume := ($container.parent | default $.entities).volumes | default dict -}}
-    {{- range $mountContainer, $mountPath := $volume.mounts -}}
-      {{- $mountPropagation := "None" -}}
-      {{- if kindIs "map" $mountPath }}
-        {{- $mountPropagation = $mountPath.mountPropagation | default "None" -}}
-        {{- $mountPath = $mountPath.path -}}
-      {{- end -}}
+    {{- range $mountContainer, $mountData := $volume.mounts -}}
       {{- if $mountContainer | eq $container.id }}
-        {{- if $mountPropagation | ne "None" -}}
-          {{- $_ := set $container.spec "volumeMounts" ($container.spec.volumeMounts | concat (list (dict "mountPath"  $mountPath "name" $volume.name "mountPropagation" $mountPropagation )))  -}}
-        {{- else -}}
-          {{- $_ := set $container.spec "volumeMounts" ($container.spec.volumeMounts | concat (list (dict "mountPath"  $mountPath "name" $volume.name )))  -}}
-        {{- end -}}
+        {{- $mount := ternary $mountData (dict "mountPath"  $mountData) (kindIs "map" $mountData) -}}
+        {{- $_ := set $mount "mountPath" ( $mount.mountPath | default $mount.path ) -}}
+        {{- $_ := unset $mount "path" -}}
+        {{- $mount = $mount | mustMergeOverwrite (dict  "name" $volume.name ) -}}
+        {{- $_ := set $container.spec "volumeMounts" ($container.spec.volumeMounts | concat (list $mount))  -}}
       {{- end -}}
     {{- end -}}
   {{- end -}}
-
 
 
 

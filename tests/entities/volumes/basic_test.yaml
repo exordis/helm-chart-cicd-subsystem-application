@@ -44,6 +44,7 @@ tests:
             application: 
               path: /data
               mountPropagation: "Bidirectional"
+              subPathExpr: "$(POD_NAME)"
 
     asserts:
       - lengthEqual:
@@ -61,6 +62,7 @@ tests:
             name: volume-defaults    
             mountPath: /data
             mountPropagation: "Bidirectional"
+            subPathExpr: "$(POD_NAME)"
 
           
 
