@@ -232,7 +232,7 @@ tests:
           errorPattern: ExternalSecret 'password' references container 'application' from namespace 'cicd-test' while belongs to 'some-namespace'          
 
   - it: Should fail for secret and  external secret have same names
-    template: templates/deployment.yaml
+    template: templates/external-secrets.yaml
     set:
       externalSecrets:
         password:
