@@ -1,6 +1,6 @@
 dependencies:
 - name: cicd-sdk
   repository: oci://registry.gitlab.com/knst/cy/registry/charts
-  version: 0.1.47
-digest: sha256:b97bcfde240582f6993e5703171ed28df3b105e144b1d99628570d43b06adc5b
-generated: "2025-07-06T23:30:06.4033127+03:00"
+  version: 0.1.48
+digest: sha256:fb53bacc98c5f0b335b46b89a8fb2e567575772109656291f6120938ffbee318
+generated: "2026-08-15T18:37:22.7440512+03:00"
