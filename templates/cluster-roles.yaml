@@ -1,4 +1,4 @@
-{{- include "sdk.engine.init" $ -}}
+{{- include "sdk.engine.init" (list $ (index .Chart.Annotations "sdk.engine.templates-prefix")) -}}
 {{- range $.entities.clusterRoles }}
 ---
 apiVersion: rbac.authorization.k8s.io/v1

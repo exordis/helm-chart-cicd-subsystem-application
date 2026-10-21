@@ -798,9 +798,15 @@
                   "path": {
                     "$ref": "#/definitions/nullableAbsolutePath"
                   },
+                  "mountPath": {
+                    "$ref": "#/definitions/nullableAbsolutePath"
+                  },
                   "mountPropagation": {
                     "type": "string",
                     "enum": ["None", "HostToContainer", "Bidirectional"]
+                  },
+                  "subPathExpr": {
+                    "type": "string"
                   }
                 },
                 "required": ["path"],

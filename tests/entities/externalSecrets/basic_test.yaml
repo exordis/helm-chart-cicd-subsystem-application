@@ -17,7 +17,7 @@ tests:
           namespace: cicd-test
       - equal:
           path: spec.refreshInterval
-          value: 1m
+          value: 5m
       - equal:
           path: spec.secretStoreRef
           value: 
@@ -232,7 +232,7 @@ tests:
           errorPattern: ExternalSecret 'password' references container 'application' from namespace 'cicd-test' while belongs to 'some-namespace'          
 
   - it: Should fail for secret and  external secret have same names
-    template: templates/deployment.yaml
+    template: templates/external-secrets.yaml
     set:
       externalSecrets:
         password:

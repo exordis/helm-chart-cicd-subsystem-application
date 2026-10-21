@@ -1,4 +1,4 @@
-{{- include "sdk.engine.init" $ -}}
+{{- include "sdk.engine.init" (list $ (index .Chart.Annotations "sdk.engine.templates-prefix")) -}}
 {{- /* TODO: check for flag indicating if template should be created or pvc must be a pvc */ -}}
 {{- range $.entities.pvcs -}}
 {{- if $.Values.workload.kind | ne "StatefulSet" | or (not .convertToTemplateForStatefulSet) }}
