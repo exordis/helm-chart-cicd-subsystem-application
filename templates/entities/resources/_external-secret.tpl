@@ -10,7 +10,7 @@ spec:
   secretStoreRef:
     name: {{ include "sdk.naming.conventions.kind" (list $ "" "ClusterSecretStore"  ) | quote }}
     kind: ClusterSecretStore
-  refreshInterval: 1m
+  refreshInterval: 5m
   target:
     creationPolicy: Owner
     deletionPolicy: Retain
