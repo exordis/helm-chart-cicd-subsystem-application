@@ -17,7 +17,7 @@ tests:
           namespace: cicd-test
       - equal:
           path: spec.refreshInterval
-          value: 5m
+          value: 15m
       - equal:
           path: spec.secretStoreRef
           value: 
