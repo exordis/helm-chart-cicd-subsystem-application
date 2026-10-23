@@ -30,7 +30,7 @@ spec:
     - remoteRef:
         key: PASSWORD
       secretKey: SITE_PASSWORD
-  refreshInterval: 5m
+  refreshInterval: 15m
   secretStoreRef:
     kind: ClusterSecretStore
     name: cicd-test
