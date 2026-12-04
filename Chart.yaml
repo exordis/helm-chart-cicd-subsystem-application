@@ -8,6 +8,11 @@ sources:
   - https://github.com/exordis/helm-chart-cicd-subsystem-application
 annotations:
   sdk.engine.templates-prefix: subsystem-application
+  artifacthub.io/links: |
+    - name: Documentation
+      url: https://docs.exordis.com/cicd/helm-charts/subsystem-application/
+    - name: Source
+      url: https://github.com/exordis/helm-chart-cicd-subsystem-application
 dependencies:
   - name: cicd-sdk
     alias: sdk
