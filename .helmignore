@@ -3,7 +3,9 @@ tests/
 schemas/
 /*.ps1
 /*.sh
-/*.md
+# README.md is packed for artifacthub.io (helm does not support "!" negation)
+/HISTORY.md
+/notes.md
 cicd-subsystem-application-*.tgz
 tmp/
 docs/
