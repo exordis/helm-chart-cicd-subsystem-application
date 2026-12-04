@@ -3,6 +3,9 @@ name: cicd-subsystem-application
 description: Base helm-chart for deployment of application as a part of subsystem
 type: application
 version: 0.1.0
+home: https://docs.exordis.com/cicd/helm-charts/subsystem-application/
+sources:
+  - https://github.com/exordis/helm-chart-cicd-subsystem-application
 annotations:
   sdk.engine.templates-prefix: subsystem-application
 dependencies:
