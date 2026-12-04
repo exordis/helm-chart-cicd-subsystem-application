@@ -11,7 +11,7 @@ variables:
 include:
   - project: $GITLAB_CICD_TEMPLATES_PROJECT_PATH
     ref: master
-    file: 'helm-chart.yml'     
+    file: 'helm-chart.v1.yml'     
     inputs:
       github_sync: true
       helm_public_registry_source: https://github.com/exordis/helm-chart-cicd-subsystem-application
